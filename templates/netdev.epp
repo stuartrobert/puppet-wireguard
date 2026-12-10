@@ -6,6 +6,7 @@
       Optional[String] $description,
       Optional[Integer] $mtu,
       Array[Stdlib::IP::Address] $default_allowlist,
+      Stdlib::Absolutepath $config_directory,
 | -%>
 # THIS FILE IS MANAGED BY PUPPET
 # based on https://dn42.dev/howto/wireguard
@@ -20,7 +21,7 @@ MTUBytes=<%= $mtu %>
 <% } -%>
 
 [WireGuard]
-PrivateKeyFile=/etc/wireguard/<%= $interface %>
+PrivateKeyFile=<%= $config_directory %>/<%= $interface %>
 ListenPort=<%= $dport %>
 <% if $table { -%>
 RouteTable=<%= $table %>

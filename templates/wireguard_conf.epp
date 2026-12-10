@@ -11,6 +11,7 @@
     Array[String[1]] $postdown_cmds,
     Array[Stdlib::IP::Address] $default_allowlist,
     Optional[Integer[1280, 9000]] $mtu = undef,
+    Stdlib::Absolutepath $config_directory,
 | -%>
 # THIS FILE IS MANAGED BY PUPPET
 
@@ -30,7 +31,7 @@ FwMark=<%= $firewall_mark %>
 <% $preup_cmds.each |$cmd| { -%>
 PreUp=<%= $cmd %>
 <% } -%>
-PostUp=wg set %i private-key /etc/wireguard/<%= $interface %>
+PostUp=wg set %i private-key <%= $config_directory %>/<%= $interface %>
 <% $postup_cmds.each |$cmd| { -%>
 PostUp=<%= $cmd %>
 <% } -%>

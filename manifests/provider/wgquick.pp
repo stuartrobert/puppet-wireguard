@@ -30,6 +30,7 @@ define wireguard::provider::wgquick (
     'predown_cmds'      => $predown_cmds,
     'postdown_cmds'     => $postdown_cmds,
     'default_allowlist' => $default_allowlist,
+    'config_directory'  => $wireguard::config_directory,
   }
 
   file { "${wireguard::config_directory}/${interface}.conf":

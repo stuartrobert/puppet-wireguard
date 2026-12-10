@@ -33,6 +33,7 @@ define wireguard::provider::systemd (
       'mtu'               => $mtu,
       'peers'             => $peers,
       'default_allowlist' => $default_allowlist,
+      'config_directory'  => $wireguard::config_directory,
     }),
     restart_service => true,
     owner           => 'root',
